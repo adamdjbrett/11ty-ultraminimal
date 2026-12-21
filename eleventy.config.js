@@ -72,18 +72,18 @@ export default function (eleventyConfig) {
   
   // Copy the RSS feed stylesheet to maintain the same path
   // This makes your RSS feed look nice when viewed in a browser
-  eleventyConfig.addPassthroughCopy("content/feed/pretty-atom-feed.xsl");
+  eleventyConfig.addPassthroughCopy("src/feed/pretty-atom-feed.xsl");
 
   // ============================================================
   // COLLECTIONS: Organizing Your Content
   // ============================================================
-  // Collections group related content together (like blog posts)
+  // Collections group related src together (like blog posts)
   
-  // Create a "posts" collection from all Markdown files in content/blog/
+  // Create a "posts" collection from all Markdown files in src/blog/
   // The .reverse() puts newest posts first
   // You can then loop through this in templates with {% for post in collections.posts %}
   eleventyConfig.addCollection("posts", (collectionApi) =>
-    collectionApi.getFilteredByGlob("content/blog/*.md").reverse()
+    collectionApi.getFilteredByGlob("src/blog/*.md").reverse()
   );
 
   // ============================================================
@@ -92,8 +92,8 @@ export default function (eleventyConfig) {
   // Tell Eleventy where to find files and where to put the output
   return {
     dir: {
-      input: "content",                  // Source files location
-      includes: "_includes",              // Reusable components/partials
+      input: "src",                  // Source files location
+       // Reusable components/partials
       layouts: "_includes/layouts",       // Page layout templates
       output: "_site"                     // Built site goes here (don't commit this!)
     },
